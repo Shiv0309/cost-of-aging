@@ -1,0 +1,357 @@
+---
+title: "Data711Visuals"
+author: "Ben Konigsberg"
+date: "2026-11-17"
+output: pdf_document
+---
+
+
+## Setup
+
+```{r setup, message=FALSE, warning=FALSE}
+# Install these packages once in the Console if necessary:
+#install.packages(c("tidyverse", "lubridate", "here", "scales"))
+
+library(tidyverse)
+library(lubridate)
+library(here)
+library(scales)
+
+data_dir <- here("data", "synthea_sample_data_csv_latest")
+ref_date <- as_date("2026-10-16")
+
+patients_path <- file.path(data_dir, "patients.csv")
+
+# Stop with a helpful message if the file cannot be found.
+if (!file.exists(patients_path)) {
+  stop("Cannot find patients.csv at: ", patients_path)
+}
+
+patients <- read_csv(patients_path, show_col_types = FALSE)
+```
+
+## Prepare Patient Data
+
+Calculate age in completed years as of October 16, 2026, and assign
+each patient to an age group.
+
+```{r prepare-data}
+age_labels <- c("0-17", "18-34", "35-49", "50-64", "65+")
+
+patients_clean <- patients %>%
+  mutate(
+    birthdate = ymd(as.character(BIRTHDATE), quiet = TRUE),
+    age = floor(
+      time_length(interval(birthdate, ref_date), unit = "years")
+    ),
+    income = parse_number(as.character(INCOME)),
+    age_group = cut(
+      age,
+      breaks = c(0, 18, 35, 50, 65, Inf),
+      labels = age_labels,
+      right = FALSE
+    )
+  ) %>%
+  filter(
+    !is.na(birthdate),
+    birthdate <= ref_date,
+    !is.na(age_group)
+  )
+
+if (nrow(patients_clean) == 0) {
+  stop("No valid patient ages remain. Check BIRTHDATE and its format.")
+}
+```
+
+## Summarize by Age Group
+
+Patients with missing income are included in the patient counts but
+excluded from the income averages. An age group without any valid
+income values has no income point.
+
+```{r summarize-data}
+age_summary <- patients_clean %>%
+  group_by(age_group, .drop = FALSE) %>%
+  summarise(
+    patient_count = n(),
+    patients_with_income = sum(!is.na(income)),
+    average_income = if (all(is.na(income))) {
+      NA_real_
+    } else {
+      mean(income, na.rm = TRUE)
+    },
+    .groups = "drop"
+  )
+
+age_summary
+```
+
+## Patient Counts and Average Income
+
+
+```{r age-income-plot, fig.width=9, fig.height=5}
+# Transform income onto the patient-count axis for the overlay.
+# The secondary axis reverses this transformation.
+# Scale income to the patient-count axis.
+# Scale income to the patient-count axis.
+# The right-hand axis reverses this transformation.
+max_count <- max(age_summary$patient_count)
+max_income <- max(c(0, age_summary$average_income), na.rm = TRUE)
+
+income_scale <- if (max_count > 0 && max_income > 0) {
+  max_count / max_income
+} else {
+  1
+}
+
+# Identify the age group to highlight.
+plot_data <- age_summary %>%
+  mutate(
+    highlight = if_else(
+      age_group == "65+",
+      "Age 65+",
+      "Other age groups"
+    )
+  )
+
+# Data used for the 65+ labels.
+highlight_data <- plot_data %>%
+  filter(age_group == "65+")
+
+age_income_plot <- ggplot(plot_data, aes(x = age_group)) +
+
+  # Patient counts: muted gray bars, with 65+ in blue.
+  geom_col(
+    aes(y = patient_count, fill = highlight),
+    width = 0.75
+  ) +
+
+
+  # Income points: muted gray, with a larger orange point for 65+.
+  geom_point(
+    aes(
+      y = average_income * income_scale,
+      color = highlight,
+      size = highlight
+    ),
+    na.rm = TRUE
+  ) +
+
+  # Patient-count label above the 65+ bar.
+  geom_text(
+    data = highlight_data,
+    aes(
+      y = patient_count,
+      label = paste0(
+        label_comma()(patient_count),
+        " patients"
+      )
+    ),
+    vjust = -0.6,
+    color = "#0072B2",
+    fontface = "bold",
+    size = 4
+  ) +
+
+  # Average-income label below the 65+ point.
+  geom_text(
+    data = filter(highlight_data, !is.na(average_income)),
+    aes(
+      y = average_income * income_scale,
+      label = label_dollar(accuracy = 1)(average_income)
+    ),
+    vjust = 2.7,
+    color = "#E69F00",
+    fontface = "bold",
+    size = 4
+  ) +
+
+  scale_x_discrete(drop = FALSE) +
+
+  scale_y_continuous(
+    name = "Number of patients",
+    labels = label_number(accuracy = 1),
+
+    # Extra space above and below the plotted values for labels.
+    expand = expansion(mult = c(0.08, 0.15)),
+
+    sec.axis = sec_axis(
+      ~ . / income_scale,
+      name = "Average income ($)",
+      labels = label_dollar()
+    )
+  ) +
+
+  scale_fill_manual(
+    values = c(
+      "Other age groups" = "#CCD4DB",
+      "Age 65+" = "#0072B2"
+    ),
+    guide = "none"
+  ) +
+
+  scale_color_manual(
+    values = c(
+      "Other age groups" = "#52616E",
+      "Age 65+" = "#E69F00"
+    ),
+    guide = "none"
+  ) +
+
+  scale_size_manual(
+    values = c(
+      "Other age groups" = 6,
+      "Age 65+" = 8
+    ),
+    guide = "none"
+  ) +
+
+  labs(
+    title = "Elderly Patients have Lowest Average Income",
+    x = "Patient age group",
+    caption = paste0(
+      "Bars: patient counts (left axis). ",
+      "Points: average income (right axis).\n",
+      "Age 65+ highlighted in blue (count) and orange (income)."
+    )
+  ) +
+
+  theme_minimal(base_size = 12) +
+
+  theme(
+    panel.grid.major.x = element_blank(),
+    plot.caption = element_text(hjust = 0)
+  )
+
+age_income_plot
+```
+
+```{r age-race-income, fig.width=11, fig.height=6}
+# Uses patients_clean from the earlier data-preparation chunk.
+# Required columns: RACE, age_group, and income.
+
+age_labels <- c("0-17", "18-34", "35-49", "50-64", "65+")
+
+# Prepare race labels and preserve age-group order.
+race_age_data <- patients_clean %>%
+  mutate(
+    race = str_to_title(str_trim(as.character(RACE))),
+    race = if_else(
+      is.na(race) | race == "",
+      "Unknown",
+      race
+    ),
+    age_group = factor(
+      as.character(age_group),
+      levels = age_labels
+    )
+  )
+
+# Create the summary before using it in the plot.
+race_age_summary <- race_age_data %>%
+  group_by(race, age_group) %>%
+  summarise(
+    average_income = if (all(is.na(income))) {
+      NA_real_
+    } else {
+      mean(income, na.rm = TRUE)
+    },
+    .groups = "drop"
+  ) %>%
+  # Include race/age combinations that have no patients.
+  complete(race, age_group) %>%
+  mutate(
+    cell_label = if_else(
+      is.na(average_income),
+      "N/A",
+      label_dollar(accuracy = 1)(average_income)
+    )
+  )
+
+# Plot the heatmap.
+race_age_income_plot <- ggplot(
+  race_age_summary,
+  aes(x = age_group, y = race, fill = average_income)
+) +
+  geom_tile(
+    color = "white",
+    linewidth = 0.7
+  ) +
+  geom_text(
+    aes(label = cell_label),
+    color = "#222222",
+    size = 3.5
+  ) +
+  scale_fill_gradient(
+    name = "Average income",
+    low = "#fff2cf",
+    high = "#e86500",
+    na.value = "white",
+    labels = label_dollar()
+  ) +
+  scale_x_discrete(
+    drop = FALSE,
+    expand = expansion(mult = 0)
+  ) +
+  scale_y_discrete(
+    limits = rev(sort(unique(race_age_summary$race))),
+    expand = expansion(mult = 0)
+  ) +
+  labs(
+    title = "Average Patient Income by Age Group and Race",
+    subtitle = paste(
+      "Synthetic patient data | Age as of",
+      format(ref_date, "%B %d, %Y")
+    ),
+    x = "Patient age group",
+    y = "Race",
+    caption = paste0(
+      "Darker cells indicate higher average income.\n",
+      "Missing income is excluded from averages; ",
+      "white cells have no income data."
+    )
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    panel.grid = element_blank(),
+    axis.text = element_text(color = "#222222"),
+    axis.title.x = element_text(size = 16),
+    axis.text.x = element_text(size = 13),
+    plot.caption = element_text(hjust = 0),
+    legend.position = "right"
+  )
+
+race_age_income_plot
+```
+
+```{r save-plots}
+ggsave(
+  here(
+    "outputs",
+    "individual_visualizations",
+    "member_4",
+    "member_4_visualization_1.png"
+  ),
+  plot = age_income_plot,
+  width = 9,
+  height = 5,
+  units = "in",
+  dpi = 300,
+  bg = "white"
+)
+
+ggsave(
+  here(
+    "outputs",
+    "individual_visualizations",
+    "member_4",
+    "member_4_visualization_2.png"
+  ),
+  plot = race_age_income_plot,
+  width = 11,
+  height = 6,
+  units = "in",
+  dpi = 300,
+  bg = "white"
+)
+```
