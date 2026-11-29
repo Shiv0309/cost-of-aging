@@ -17,17 +17,39 @@ library(lubridate)
 library(here)
 library(scales)
 
-data_dir <- here("data", "synthea_sample_data_csv_latest")
+data_dir <- here("data", "raw", "synthea_sample_data_csv_latest")
 ref_date <- as_date("2026-10-16")
 
 patients_path <- file.path(data_dir, "patients.csv")
 
-# Stop with a helpful message if the file cannot be found.
-if (!file.exists(patients_path)) {
-  stop("Cannot find patients.csv at: ", patients_path)
-}
+if (file.exists(patients_path)) {
+  patients <- read_csv(patients_path, show_col_types = FALSE)
+} else {
+  archive_path <- here("data", "raw", "synthea_sample_data_csv_latest.zip")
+  if (!file.exists(archive_path)) {
+    stop(
+      "Cannot find patients.csv at ", patients_path,
+      " or the source archive at ", archive_path
+    )
+  }
 
-patients <- read_csv(patients_path, show_col_types = FALSE)
+  archive_members <- unzip(archive_path, list = TRUE)$Name
+  patients_member <- archive_members[
+    grepl("(^|/)patients\\.csv$", archive_members)
+  ]
+  if (length(patients_member) != 1) {
+    stop(
+      "Expected exactly one patients.csv in the source archive, found ",
+      length(patients_member),
+      "."
+    )
+  }
+
+  patients <- read_csv(
+    unz(archive_path, patients_member),
+    show_col_types = FALSE
+  )
+}
 ```
 
 ## Prepare Patient Data
