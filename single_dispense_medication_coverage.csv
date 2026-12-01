@@ -1,0 +1,100 @@
+"medication","medication_code","n_records","n_patients","total_cost","payer_coverage","pct_covered"
+"{21 (ethinyl estradiol 0.03 MG / levonorgestrel 0.15 MG Oral Tablet) / 7 (inert ingredients 1 MG Oral Tablet) } Pack [Levora 0.15/30 28 Day]",748879,1,1,764.4,764.4,100
+"Abuse-Deterrent 12 HR Oxycodone Hydrochloride 15 MG Extended Release Oral Tablet",1860154,1,1,123.22,123.22,100
+"neratinib 40 MG Oral Tablet",1940648,1,1,49.37,49.37,100
+"Tamoxifen 10 MG Oral Tablet",198240,1,1,409.2,409.2,100
+"palbociclib 100 MG Oral Capsule",1601380,2,2,631.24,581.24,92.07908244091
+"isoflurane 999 MG/ML Inhalation Solution",542347,1,1,0.07,0.06,85.7142857142857
+"Midazolam 1 MG/ML Injectable Solution",311700,1,1,0.11,0.09,81.8181818181818
+"1 ML Epoetin Alfa 4000 UNT/ML Injection [Epogen]",205923,9,1,267.27,213.84,80.0089796834662
+"Hydrocortisone 10 MG/ML Topical Cream",106258,1,1,45.86,36.69,80.004361098997
+"0.25 ML Leuprolide Acetate 30 MG/ML Prefilled Syringe",752899,3,2,968.01,774.42,80.0012396566151
+"duloxetine 20 MG Delayed Release Oral Capsule",596926,3,2,24.5,19.6,80
+"1 ML heparin sodium  porcine 5000 UNT/ML Injection",1659263,1,1,0.55,0.44,80
+"1 ML DOCEtaxel 20 MG/ML Injection",1860480,3,2,49.35,39.48,80
+"heparin sodium  porcine 100 UNT/ML Injectable Solution",1361048,3,3,389.82,311.85,79.9984608280745
+"prasugrel 10 MG Oral Tablet",855812,2,1,259.88,207.9,79.9984608280745
+"100 ML eptifibatide 0.75 MG/ML Injection",200349,1,1,129.94,103.95,79.9984608280745
+"25 ML protamine sulfate (USP) 10 MG/ML Injection",1796676,1,1,129.94,103.95,79.9984608280745
+"amoxicillin 500 MG / clavulanate 125 MG Oral Tablet",617296,1,1,129.94,103.95,79.9984608280745
+"atorvastatin 40 MG Oral Tablet [Lipitor]",617320,1,1,129.94,103.95,79.9984608280745
+"carvedilol 3.125 MG Oral Tablet",686924,1,1,129.94,103.95,79.9984608280745
+"cefazolin 2000 MG Injection",1665060,1,1,129.94,103.95,79.9984608280745
+"clopidogrel 300 MG Oral Tablet",749196,1,1,129.94,103.95,79.9984608280745
+"rosuvastatin calcium 20 MG Oral Tablet",859751,1,1,129.94,103.95,79.9984608280745
+"rosuvastatin calcium 40 MG Oral Tablet",859419,1,1,129.94,103.95,79.9984608280745
+"simvastatin 40 MG Oral Tablet",198211,1,1,129.94,103.95,79.9984608280745
+"valsartan 160 MG Oral Tablet",349201,1,1,129.94,103.95,79.9984608280745
+"Acetaminophen 300 MG / HYDROcodone Bitartrate 5 MG Oral Tablet",856987,1,1,93.24,74.59,79.997854997855
+"1 ML medroxyprogesterone acetate 150 MG/ML Injection",1000126,1,1,86.19,68.95,79.9976795451909
+"remifentanil 2 MG Injection",1729584,1,1,55.54,44.43,79.9963989917177
+"Alendronic acid 10 MG Oral Tablet",904419,132,4,656.3,523.28,79.7318299558129
+"Rocuronium bromide 10 MG/ML Injectable Solution",1234995,1,1,0.64,0.51,79.6875
+"insulin isophane  human 70 UNT/ML / insulin  regular  human 30 UNT/ML Injectable Suspension [Humulin]",106892,240,2,55000.0699999999,43114.8,78.3904456848875
+"10 ML Furosemide 10 MG/ML Injection",1719286,30,2,1.57,1.23,78.343949044586
+"amLODIPine 2.5 MG Oral Tablet",308136,252,6,265.01,207.439999999999,78.2762914606994
+"2 ML Ondansetron 2 MG/ML Injection",1740467,1,1,0.18,0.14,77.7777777777778
+"100 ML Propofol 10 MG/ML Injection",1808217,1,1,0.13,0.1,76.9230769230769
+"24 HR metoprolol succinate 50 MG Extended Release Oral Tablet",866436,3,3,389.82,287.84,73.8392078395157
+"ticagrelor 90 MG Oral Tablet",1116635,3,3,389.82,287.84,73.8392078395157
+"azithromycin 250 MG Oral Tablet [Zithromax]",212446,1,1,129.94,94.94,73.0644913036786
+"Hydrochlorothiazide 25 MG Oral Tablet",310798,242,7,133,96.7,72.7067669172931
+"lisinopril 10 MG Oral Tablet",314076,269,13,244.789999999999,177.57,72.5397279300625
+"50 ML bivalirudin 5 MG/ML Injection",1997015,2,2,259.88,183.89,70.7595813452363
+"lisinopril 40 MG Oral Tablet",197884,2,2,259.88,183.89,70.7595813452363
+"letrozole 2.5 MG Oral Tablet",200064,1,1,169.26,119.26,70.4596478790027
+"NDA020503 200 ACTUAT Albuterol 0.09 MG/ACTUAT Metered Dose Inhaler",2123111,33,2,28408.85,19810.9,69.7349593524553
+"Acetaminophen 500 MG Oral Tablet",198440,56,4,0.940000000000001,0.65,69.1489361702127
+"pregabalin 100 MG Oral Capsule",483438,3,2,42.3,28.35,67.0212765957447
+"24 HR Metformin hydrochloride 500 MG Extended Release Oral Tablet",860975,23,2,102.52,68.43,66.7479516191963
+"Cefuroxime 250 MG Oral Tablet",309097,5,4,2664.06,1728.32,64.8754157188652
+"24 HR metoprolol succinate 200 MG Extended Release Oral Tablet",866419,1,1,129.94,79.94,61.520701862398
+"atorvastatin 10 MG Oral Tablet",617312,1,1,129.94,79.94,61.520701862398
+"lisinopril 5 MG Oral Tablet",311354,1,1,129.94,79.94,61.520701862398
+"rosuvastatin calcium 10 MG Oral Tablet",859747,1,1,129.94,79.94,61.520701862398
+"amoxicillin 875 MG / clavulanate 125 MG Oral Tablet",562508,1,1,129.94,77.96,59.996921656149
+"tropicamide 5 MG/ML Ophthalmic Solution",313521,31,3,4028.14,2337.74,58.0352222117404
+"0.4 ML Enoxaparin sodium 100 MG/ML Prefilled Syringe",854235,45,4,285.49,153.68,53.83025675155
+"Penicillin V Potassium 250 MG Oral Tablet",834061,8,7,856.45,437.23,51.0514332418705
+"lisinopril 20 MG Oral Tablet",314077,4,3,519.76,256.37,49.3246883176851
+"aspirin 325 MG Oral Tablet",212033,6,6,779.64,365.8,46.9190908624493
+"Penicillin V Potassium 500 MG Oral Tablet",834102,8,8,912.08,415.32,45.5354793439172
+"Ibuprofen 200 MG Oral Tablet",310965,10,9,1402.5,632.98,45.1322638146168
+"nitroglycerin 0.4 MG Sublingual Tablet",198039,4,4,519.76,229.4,44.1357549638295
+"losartan potassium 50 MG Oral Tablet",979492,2,2,259.88,103.95,39.9992304140372
+"sodium fluoride 0.0272 MG/MG Oral Gel",1535362,258,90,33524.5199999999,13361.07,39.854619842432
+"Azithromycin 250 MG Oral Capsule",141962,2,1,259.88,95.43,36.7207942127136
+"Naproxen sodium 220 MG Oral Tablet",849574,11,10,1112.14,389.85,35.054039958998
+"Acetaminophen 325 MG Oral Tablet",313782,48,37,4502.63,1521.43,33.7898072904058
+"Acetaminophen 21.7 MG/ML / Dextromethorphan Hydrobromide 1 MG/ML / doxylamine succinate 0.417 MG/ML Oral Solution",1043400,12,12,1451.64,473.99,32.6520349397922
+"2 ML morphine sulfate 1 MG/ML Injection",1728805,2,2,259.88,82.47,31.7338771740803
+"120 ACTUAT fluticasone propionate 0.11 MG/ACTUAT Metered Dose Inhaler [Flovent]",896001,15,1,1949.1,584.74,30.0005130573085
+"NDA020983 200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler [Ventolin]",859088,15,1,1949.1,550.53,28.2453440049253
+"albuterol 5 MG/ML Inhalation Solution",245314,26,5,857.98,240.91,28.0787430942446
+"Amoxicillin 250 MG / Clavulanate 125 MG Oral Tablet",562251,24,22,5631.1,1528.56,27.1449627959013
+"albuterol 0.83 MG/ML Inhalation Solution",630208,14,1,1819.16,493.78,27.1432969062644
+"carvedilol 25 MG Oral Tablet",200033,3,3,389.82,103.95,26.6661536093582
+"Acetaminophen 160 MG Chewable Tablet",313820,11,8,748.81,181.04,24.1770275503799
+"120 ACTUAT fluticasone propionate 0.044 MG/ACTUAT Metered Dose Inhaler [Flovent]",895996,42,3,5457.48,1312.39,24.0475457537179
+"nitrofurantoin  macrocrystals 25 MG / nitrofurantoin  monohydrate 75 MG Oral Capsule",1648755,6,5,779.64,181.92,23.3338463906418
+"Milnacipran hydrochloride 100 MG Oral Tablet",833135,3,3,220.95,50.87,23.0233084408237
+"60 ACTUAT Fluticasone propionate 0.25 MG/ACTUAT / salmeterol 0.05 MG/ACTUAT Dry Powder Inhaler",896209,9,4,2447.9,551.43,22.5266555006332
+"cephalexin 500 MG Oral Tablet",197454,2,1,259.88,52.79,20.3132214868401
+"Amoxicillin 500 MG Oral Tablet",308192,10,7,677.96,132.73,19.5778512006608
+"albuterol 0.21 MG/ML Inhalation Solution",351137,13,1,1689.22,207.9,12.3074555120115
+"budesonide 0.25 MG/ML Inhalation Suspension",351109,13,1,1689.22,207.9,12.3074555120115
+"NDA021457 200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler [ProAir]",745752,13,1,1689.22,194.91,11.5384615384615
+"{28 (norethindrone 0.35 MG Oral Tablet) } Pack [Errin 28 Day]",831533,1,1,229.32,21.3,9.28833071690214
+"Ibuprofen 100 MG Oral Tablet",198405,11,8,824.81,15.47,1.87558346770771
+"150 ML vancomycin 5 MG/ML Injection",1807510,3,3,389.82,0,0
+"Etonogestrel 68 MG Drug Implant",389221,3,3,84.11,0,0
+"piperacillin 2000 MG / tazobactam 250 MG Injection",1659131,3,3,389.82,0,0
+"ciprofloxacin 500 MG Oral Tablet",309309,2,2,259.88,0,0
+"Furosemide 40 MG Oral Tablet",313988,2,2,2.44,0,0
+"{28 (norethindrone 0.35 MG Oral Tablet) } Pack [Jolivette 28 Day]",757594,1,1,229.32,0,0
+"24 HR tacrolimus 1 MG Extended Release Oral Tablet [Envarsus]",1664463,1,1,129.94,0,0
+"Amoxicillin 250 MG Oral Capsule",308182,1,1,11.05,0,0
+"levonorgestrel 0.000813 MG/HR Intrauterine System [Liletta]",1605257,1,1,735.96,0,0
+"predniSONE 5 MG Oral Tablet",312617,1,1,1.94,0,0
+"sacubitril 97 MG / valsartan 103 MG Oral Tablet [Entresto]",1656356,1,1,129.94,0,0
+"sulfamethoxazole 800 MG / trimethoprim 160 MG Oral Tablet",198335,1,1,129.94,0,0
